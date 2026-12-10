@@ -53,6 +53,7 @@
     // Read mode from the wrapper URL
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode") || "";
+    alert('mode = [' + mode + ']');
 
     // Generate manifest
     const manifest = {
