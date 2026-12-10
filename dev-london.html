@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <base target="_top">
 
-  <link rel="apple-touch-icon" href="DZ-Penguin.png">
+  <link rel="apple-touch-icon" href="Penguin">
   <link rel="icon" href="DZ-Penguin.png" type="image/png">
   <link rel="manifest" href="manifest.json">
 
@@ -18,37 +18,89 @@
       height: 100%;
       border: none;
     }
+
+    .dialog-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .dialog-buttons button {
+      flex: 1;
+      padding: 13px;
+      font-size: 16px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+    }
   </style>
 
   <script>
     const deployment = "dev-london";
     const title = document.title;
+
+    // Read mode from the wrapper URL
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode") || "";
+
+    // Generate manifest
     const manifest = {
       name: title,
       short_name: title,
-      start_url: window.location.pathname,
+      start_url: window.location.pathname +
+        (mode ? "?mode=" + encodeURIComponent(mode) : ""),
       display: "standalone",
       background_color: "#ffffff",
       theme_color: "#ffffff",
       icons: [
+        { src: "DZ-Penguin.png", sizes: "180x180", type: "image/png" },
         { src: "DZ-Penguin.png", sizes: "192x192", type: "image/png" },
         { src: "DZ-Penguin.png", sizes: "512x512", type: "image/png" }
       ]
     };
-    const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    document.querySelector('link[rel="manifest"]').setAttribute('href', url);
 
-    fetch("deployments.json")
-      .then(r => r.json())
-      .then(map => {
-        const url = map[deployment];
-        document.getElementById("app").src = url;
-      });
+    const blob = new Blob(
+      [JSON.stringify(manifest)],
+      { type: "application/json" }
+    );
+
+    const manifestUrl = URL.createObjectURL(blob);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelector('link[rel="manifest"]')
+        .setAttribute("href", manifestUrl);
+
+      // Retrieve deployment URL
+      fetch("deployments.json")
+        .then(r => {
+          if (!r.ok) throw new Error("Unable to load deployments.json");
+          return r.json();
+        })
+        .then(map => {
+          let appUrl = map[deployment];
+
+          if (!appUrl) {
+            throw new Error("Deployment not found: " + deployment);
+          }
+
+          // Pass mode through to Google Apps Script
+          if (mode) {
+            appUrl += (appUrl.includes("?") ? "&" : "?") +
+              "mode=" + encodeURIComponent(mode);
+          }
+
+          // Launch automatically
+          document.getElementById("app").src = appUrl;
+        })
+        .catch(err => {
+          document.getElementById("launch-url").textContent =
+            "Error: " + err.message;
+        });
+    });
   </script>
 </head>
 
 <body>
-  <iframe id="app"></iframe>
+<iframe id="app"></iframe>
 </body>
 </html>
