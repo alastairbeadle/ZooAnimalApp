@@ -34,16 +34,6 @@
       border-radius: 7px;
       cursor: pointer;
     }
-
-    #launch-button {
-      background: #198754;
-      color: white;
-    }
-
-    #cancel-button {
-      background: #e9ecef;
-      color: #222;
-    }
   </style>
 
   <script>
@@ -100,9 +90,6 @@
               "mode=" + encodeURIComponent(mode);
           }
 
-          // Display URL for debugging
-          document.getElementById("debug").textContent = "Launching URL:\n" + appUrl;
-
           // Launch automatically
           document.getElementById("app").src = appUrl;
         })
@@ -115,7 +102,6 @@
 </head>
 
 <body>
-<pre id="debug" style="padding:10px; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
 <iframe id="app"></iframe>
 </body>
 </html>
