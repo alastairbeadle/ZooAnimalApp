@@ -100,6 +100,9 @@
               "mode=" + encodeURIComponent(mode);
           }
 
+          // Display URL for debugging
+          document.getElementById("debug").textContent = "Launching URL:\n" + appUrl;
+
           // Launch automatically
           document.getElementById("app").src = appUrl;
         })
