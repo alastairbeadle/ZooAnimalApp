@@ -100,19 +100,8 @@
               "mode=" + encodeURIComponent(mode);
           }
 
-          // Display confirmation before launching
-          document.getElementById("debug").textContent = appUrl;
-          document.getElementById("launch-url").textContent = appUrl;
-
-          document.getElementById("launch-button").onclick = () => {
-            document.getElementById("confirmation").style.display = "none";
-            document.getElementById("app").src = appUrl;
-          };
-
-          document.getElementById("cancel-button").onclick = () => {
-            document.getElementById("confirmation").style.display = "none";
-          };
-
+          // Launch automatically
+          document.getElementById("app").src = appUrl;
         })
         .catch(err => {
           document.getElementById("launch-url").textContent =
