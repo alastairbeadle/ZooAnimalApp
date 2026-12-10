@@ -1,8 +1,145 @@
-<ul>
-  <li><a href="whipsnade.html">Whipsnade</a></li>
-  <li><a href="london.html">London</a></li>
-  <li><a href="dev-animals.html">Development - Animals</a></li>
-  <li><a href="dev-london.html">Development - London Data</a></li>
-  <li><a href="dev-whipsnade.html">Development - Whipsnade Data</a></li>
-  <li><a href="dev-photo.html">Development - Photos (photo team only)</a></li>
-</ul>
+
+<style>
+  .app-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+  }
+
+  .app-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 8px;
+    background: #f3f4f6;
+    border: 1px solid #d0d7de;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #222;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app-tile img {
+    width: 100%;
+    max-width: 130px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin-bottom: 10px;
+  }
+
+  .app-tile span {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .app-tile.admin {
+    background: #ffffff;
+    border: 2px solid #64748b;
+    position: relative;
+  }
+  
+  .app-tile.admin::after {
+    content: "ADMIN";
+    display: inline-block;
+    margin-top: 9px;
+    padding: 4px 12px;
+    background: #334155;
+    color: white;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .app-tile:active {
+    background: #e5e7eb;
+    transform: scale(0.97);
+  }
+
+  @media (min-width: 600px) {
+    .app-menu {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .app-tile img {
+      max-width: 160px;
+    }
+  }
+</style>
+
+<div class="app-menu">
+
+  <!-- Whipsnade -->
+  <a class="app-tile" href="whipsnade.html">
+    <img src="WZ-Giraffe" alt="Whipsnade">
+    <span>Whipsnade</span>
+  </a>
+
+  <a class="app-tile admin" href="whipsnade.html?mode=admin">
+    <img src="WZ-Giraffe" alt="Whipsnade">
+    <span>Whipsnade Admin</span>
+  </a>
+
+  <!-- London -->
+  <a class="app-tile" href="london.html">
+    <img src="LZ-Penguin" alt="London">
+    <span>London</span>
+  </a>
+
+  <a class="app-tile admin" href="london.html?mode=admin">
+    <img src="LZ-Penguin" alt="London">
+    <span>London Admin</span>
+  </a>
+
+  <!-- Development - Animals -->
+  <a class="app-tile" href="dev-animals.html">
+    <img src="DZ-Lemur.png" alt="Animals">
+    <span>Development - Animals</span>
+  </a>
+
+  <a class="app-tile admin" href="dev-animals.html?mode=admin">
+    <img src="DZ-Lemur.png" alt="Animals">
+    <span>Development - Animals Admin</span>
+  </a>
+
+  <!-- Development - London -->
+  <a class="app-tile" href="dev-london.html">
+    <img src="DZ-Penguin.png" alt="London">
+    <span>Development - London Data</span>
+  </a>
+
+  <a class="app-tile admin" href="dev-london.html?mode=admin">
+    <img src="DZ-Penguin.png" alt="London">
+    <span>Development - London Data Admin</span>
+  </a>
+
+  <!-- Development - Whipsnade -->
+  <a class="app-tile" href="dev-whipsnade.html">
+    <img src="DZ-Giraffe.png" alt="Whipsnade">
+    <span>Development - Whipsnade Data</span>
+  </a>
+
+  <a class="app-tile admin" href="dev-whipsnade.html?mode=admin">
+    <img src="DZ-Giraffe.png" alt="Whipsnade">
+    <span>Development - Whipsnade Data Admin</span>
+  </a>
+
+  <!-- Development - Photos -->
+  <a class="app-tile" href="dev-photo.html">
+    <img src="DZ-Lemur.png" alt="Photos">
+    <span>Development - Photos (photo team only)</span>
+  </a>
+
+  <a class="app-tile admin" href="dev-photo.html?mode=admin">
+    <img src="DZ-Lemur.png" alt="Photos">
+    <span>Development - Photos Admin (photo team only)</span>
+  </a>
+
+</div>
