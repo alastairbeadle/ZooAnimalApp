@@ -20,43 +20,6 @@
       border: none;
     }
 
-    #confirmation {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.6);
-      font-family: Arial, sans-serif;
-    }
-
-    #confirmation-box {
-      background: white;
-      padding: 24px;
-      margin: 20px;
-      border-radius: 12px;
-      max-width: 500px;
-      width: 100%;
-      box-sizing: border-box;
-      overflow-wrap: anywhere;
-    }
-
-    #confirmation-box h2 {
-      margin-top: 0;
-      font-size: 21px;
-    }
-
-    #launch-url {
-      padding: 12px;
-      background: #f1f3f5;
-      border-radius: 6px;
-      font-size: 14px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-      user-select: text;
-    }
-
     .dialog-buttons {
       display: flex;
       gap: 12px;
@@ -138,6 +101,7 @@
           }
 
           // Display confirmation before launching
+          alert("Launching URL:\n\n" + appUrl);
           document.getElementById("launch-url").textContent = appUrl;
 
           document.getElementById("launch-button").onclick = () => {
@@ -159,23 +123,6 @@
 </head>
 
 <body>
-
   <iframe id="app"></iframe>
-
-  <div id="confirmation">
-    <div id="confirmation-box">
-      <h2>Launch application?</h2>
-
-      <p>The following URL will be invoked:</p>
-
-      <div id="launch-url">Loading deployment URL...</div>
-
-      <div class="dialog-buttons">
-        <button id="cancel-button">Cancel</button>
-        <button id="launch-button">Launch</button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
