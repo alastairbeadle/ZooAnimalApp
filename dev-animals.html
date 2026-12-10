@@ -53,7 +53,6 @@
     // Read mode from the wrapper URL
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode") || "";
-    alert('mode = [' + mode + ']');
 
     // Generate manifest
     const manifest = {
@@ -102,7 +101,7 @@
           }
 
           // Display confirmation before launching
-          alert("Launching URL:\n\n" + appUrl);
+          document.getElementById("debug").textContent = appUrl;
           document.getElementById("launch-url").textContent = appUrl;
 
           document.getElementById("launch-button").onclick = () => {
@@ -124,6 +123,7 @@
 </head>
 
 <body>
-  <iframe id="app"></iframe>
+<pre id="debug" style="padding:10px; white-space:pre-wrap; overflow-wrap:anywhere;"></pre>
+<iframe id="app"></iframe>
 </body>
 </html>
