@@ -25,7 +25,7 @@
     "icon": "images/DZ-Giraffe.png"
   },
   "dev-animals": {
-    "appUrl": "https://script.google.com/macros/s/AKfycbw3YKsIkWtje7Z6SksFraGlQKP3WdbNGs4Ie8ztBOz_3VU0DkCDeiwylHPtSHG7qRrarw/exec"
+    "appUrl": "https://script.google.com/macros/s/AKfycbw3YKsIkWtje7Z6SksFraGlQKP3WdbNGs4Ie8ztBOz_3VU0DkCDeiwylHPtSHG7qRrarw/exec",
     "title": "Dev (Animals)",
     "icon": "images/DZ-Lemur.png"
   }
