@@ -1,15 +1,30 @@
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Zoo Animal Launcher</title>
 
   <!-- Browser favicon -->
   <link rel="icon" type="image/png" href="images/ZSL-Lemur.png">
-  
+
   <!-- Apple home-screen icon -->
   <link rel="apple-touch-icon" sizes="180x180" href="images/ZSL-Lemur-180.png">
-  
+
   <!-- Android / PWA icons -->
   <link rel="icon" type="image/png" sizes="192x192" href="images/ZSL-Lemur-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="images/ZSL-Lemur-512.png">
 
+  <!-- Home-screen application name on iOS -->
+  <meta name="apple-mobile-web-app-title" content="Animal App">
+
+  <!-- Standalone display on Apple devices -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Android / PWA manifest -->
+  <link rel="manifest" href="launch.webmanifest">
+
+  <meta name="theme-color" content="#ffffff">
 </head>
 
 <style>
@@ -96,7 +111,7 @@
     <span>London</span>
   </a>
 
-  <a class="app-tile admin" href="index.html?deployment=london?&mode=admin">
+  <a class="app-tile admin" href="index.html?deployment=london&mode=admin">
     <img src="images/LZ-Penguin.png" alt="London Admin">
     <span>London Admin</span>
   </a>
@@ -113,12 +128,12 @@
   </a>
 
   <!-- Development - London -->
-  <a class="app-tile" href="dev-london.html">
+  <a class="app-tile" href="index.html?deployment=dev-london">
     <img src="images/DZ-Penguin.png" alt="Dev (London)">
     <span>Development - London Data</span>
   </a>
 
-  <a class="app-tile admin" href="dev-london.html?&mode=admin">
+  <a class="app-tile admin" href="index.html?deployment=dev-london&mode=admin">
     <img src="images/DZ-Penguin.png" alt="Dev (London) Admin">
     <span>Development - London Data Admin</span>
   </a>
