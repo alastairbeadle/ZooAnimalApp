@@ -110,7 +110,8 @@
         }
 
         // Launch the application
-        document.getElementById("app").src = appUrl.href;
+        // document.getElementById("app").src = appUrl.href;
+        window.location.replace(appUrl.href);
 
       } catch (err) {
         errorBox.textContent = "Launch error: " + err.message;
@@ -120,7 +121,14 @@
 </head>
 
 <body>
-  <div id="launch-url"></div>
-  <iframe id="app" title="Zoo Animal App"></iframe>
+  <p style="text-align:center; padding:30px;">
+    Opening Zoo Animal App...
+  </p>
 </body>
+<!--
+  <body>
+    <div id="launch-url"></div>
+    <iframe id="app" title="Zoo Animal App"></iframe>
+  </body>
+-->
 </html>
