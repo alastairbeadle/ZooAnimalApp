@@ -1,135 +1,98 @@
 
-<style>
-  .app-menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding: 12px;
-    max-width: 900px;
-    margin: 0 auto;
-    font-family: Arial, sans-serif;
-  }
+<script>
+  // Read parameters from the wrapper URL
+  const params = new URLSearchParams(window.location.search);
+  const deployment = params.get("deployment");
+  const mode = params.get("mode") || "";
 
-  .app-tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 14px 8px;
-    background: #f3f4f6;
-    border: 1px solid #d0d7de;
-    border-radius: 12px;
-    text-decoration: none;
-    color: #222;
-    text-align: center;
-    -webkit-tap-highlight-color: transparent;
-  }
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      if (!deployment) {
+        throw new Error("No deployment specified.");
+      }
 
-  .app-tile img {
-    width: 100%;
-    max-width: 130px;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-    margin-bottom: 10px;
-  }
+      // Load deployment configuration
+      const response = await fetch("./deployments.json");
 
-  .app-tile span {
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.35;
-  }
+      if (!response.ok) {
+        throw new Error("Unable to load deployments.json");
+      }
 
-  .app-tile.admin {
-    background: #ffffff;
-    border: 2px solid #64748b;
-    position: relative;
-  }
-  
-  .app-tile.admin::after {
-    content: "ADMIN";
-    display: inline-block;
-    margin-top: 9px;
-    padding: 4px 12px;
-    background: #334155;
-    color: white;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
+      const deployments = await response.json();
 
-  .app-tile:active {
-    background: #e5e7eb;
-    transform: scale(0.97);
-  }
+      // Only allow deployments explicitly listed in the configuration
+      if (!Object.hasOwn(deployments, deployment)) {
+        throw new Error("Unknown deployment: " + deployment);
+      }
 
-</style>
+      const config = deployments[deployment];
 
-<div class="app-menu">
+      // Validate the Google Apps Script URL
+      const appUrl = new URL(config.appUrl);
 
-  <!-- Whipsnade -->
-  <a class="app-tile" href="whipsnade.html">
-    <img src="WZ-Giraffe.png" alt="Whipsnade">
-    <span>Whipsnade</span>
-  </a>
+      if (
+        appUrl.protocol !== "https:" ||
+        appUrl.hostname !== "script.google.com" ||
+        !appUrl.pathname.startsWith("/macros/s/")
+      ) {
+        throw new Error("Invalid application URL.");
+      }
 
-  <a class="app-tile admin" href="whipsnade.html?mode=admin">
-    <img src="WZ-Giraffe.png" alt="Whipsnade">
-    <span>Whipsnade Admin</span>
-  </a>
+      // Set page title
+      document.title = config.title;
 
-  <!-- London -->
-  <a class="app-tile" href="london.html">
-    <img src="LZ-Penguin.png" alt="London">
-    <span>London</span>
-  </a>
+      // Set icons
+      const iconUrl = new URL(config.icon, window.location.href).href;
 
-  <a class="app-tile admin" href="london.html?mode=admin">
-    <img src="LZ-Penguin.png" alt="London">
-    <span>London Admin</span>
-  </a>
+      document.querySelector('link[rel="apple-touch-icon"]')
+        .href = iconUrl;
 
-  <!-- Development - Animals -->
-  <a class="app-tile" href="dev-animals.html">
-    <img src="DZ-Lemur.png" alt="Animals">
-    <span>Development - Animals</span>
-  </a>
+      document.querySelector('link[rel="icon"]')
+        .href = iconUrl;
 
-  <a class="app-tile admin" href="dev-animals.html?mode=admin">
-    <img src="DZ-Lemur.png" alt="Animals">
-    <span>Development - Animals Admin</span>
-  </a>
+      // Generate the web app manifest
+      const manifest = {
+        name: config.title,
+        short_name: config.title,
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#ffffff",
+        theme_color: "#ffffff",
+        icons: [
+          {
+            src: iconUrl,
+            sizes: "192x192",
+            type: "image/png"
+          },
+          {
+            src: iconUrl,
+            sizes: "512x512",
+            type: "image/png"
+          }
+        ]
+      };
 
-  <!-- Development - London -->
-  <a class="app-tile" href="dev-london.html">
-    <img src="DZ-Penguin.png" alt="London">
-    <span>Development - London Data</span>
-  </a>
+      const blob = new Blob(
+        [JSON.stringify(manifest)],
+        { type: "application/json" }
+      );
 
-  <a class="app-tile admin" href="dev-london.html?mode=admin">
-    <img src="DZ-Penguin.png" alt="London">
-    <span>Development - London Data Admin</span>
-  </a>
+      const manifestUrl = URL.createObjectURL(blob);
 
-  <!-- Development - Whipsnade -->
-  <a class="app-tile" href="dev-whipsnade.html">
-    <img src="DZ-Giraffe.png" alt="Whipsnade">
-    <span>Development - Whipsnade Data</span>
-  </a>
+      document.querySelector('link[rel="manifest"]')
+        .href = manifestUrl;
 
-  <a class="app-tile admin" href="dev-whipsnade.html?mode=admin">
-    <img src="DZ-Giraffe.png" alt="Whipsnade">
-    <span>Development - Whipsnade Data Admin</span>
-  </a>
+      // Pass mode through to Google Apps Script
+      if (mode) {
+        appUrl.searchParams.set("mode", mode);
+      }
 
-  <!-- Development - Photos -->
-  <a class="app-tile" href="dev-photo.html">
-    <img src="DZ-Lemur.png" alt="Photos">
-    <span>Development - Photos (photo team only)</span>
-  </a>
+      // Launch application
+      document.getElementById("app").src = appUrl.href;
 
-  <a class="app-tile admin" href="dev-photo.html?mode=admin">
-    <img src="DZ-Lemur.png" alt="Photos">
-    <span>Development - Photos Admin (photo team only)</span>
-  </a>
-
-</div>
+    } catch (err) {
+      document.getElementById("launch-url").textContent =
+        "Error: " + err.message;
+    }
+  });
+</script>
