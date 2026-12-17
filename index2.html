@@ -27,8 +27,8 @@
 
     document.addEventListener('DOMContentLoaded', async () => {
       try {
-        const response = await fetch('./deployments.json', {cache:'no-store'});
-        if (!response.ok) throw new Error('Unable to load deployments.json');
+        const response = await fetch('./deployments2.json', {cache:'no-store'});
+        if (!response.ok) throw new Error('Unable to load deployments2.json');
         const deployments = await response.json();
         if (!Object.prototype.hasOwnProperty.call(deployments, deployment)) {
           throw new Error('Unknown deployment: ' + deployment);
@@ -42,7 +42,7 @@
         const name = config.title || 'Zoo Animal App';
         const icons = config.icons || {};
         if (!icons.icon192 || !icons.icon512 || !icons.appleTouch) {
-          throw new Error('Missing icon192, icon512 or appleTouch in deployments.json');
+          throw new Error('Missing icon192, icon512 or appleTouch in deployments2.json');
         }
         const fileUrl = path => new URL(path, document.baseURI).href;
         document.title = name;
