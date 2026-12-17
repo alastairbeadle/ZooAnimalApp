@@ -44,6 +44,11 @@
         if (!icons.icon192 || !icons.icon512 || !icons.appleTouch) {
           throw new Error('Missing icon192, icon512 or appleTouch in deployments2.json');
         }
+
+console.log("Deployment:", deployment);
+console.log("Configuration:", JSON.stringify(config, null, 2));
+console.log("Icons:", JSON.stringify(icons, null, 2));
+        
         const fileUrl = path => new URL(path, document.baseURI).href;
         document.title = name;
         $('apple-title').content = name;
