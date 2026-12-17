@@ -85,7 +85,7 @@
         if (installRequested && !standalone) {
           // Clean URL is saved by browsers that bookmark the current page rather than using start_url.
           history.replaceState(null, '', launchUrl.pathname + launchUrl.search + launchUrl.hash);
-          $('status').textContent = 'Add this page to your Home Screen <b>now</b> using your browser menu. This will save an icon to your home screen which you can then use to launch the ' + name + ' applicaiton.';
+          $('status').textContent = 'Add this page to your Home Screen now using your browser menu. This will save an icon to your home screen which you can then use to launch the ' + name + ' applicaiton.';
           $('launch').hidden = false;
         } else {
           $('status').textContent = 'Launching ' + name + '...';
