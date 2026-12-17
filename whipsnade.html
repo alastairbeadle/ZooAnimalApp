@@ -33,7 +33,7 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const deployment = "Whipsnade";
+    const deployment = params.get("deployment") || "Whipsnade";
     const mode = params.get("mode") || "";
 
     document.addEventListener("DOMContentLoaded", async () => {
