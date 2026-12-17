@@ -19,7 +19,7 @@
   </style>
   <script>
     const originalParams = new URLSearchParams(location.search);
-    const deployment = originalParams.get('deployment') || 'Whipsnade';
+    const deployment = originalParams.get('deployment') || 'whipsnade';
     const installRequested = originalParams.get('install') === '1';
     const mode = originalParams.get('mode') || '';
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
