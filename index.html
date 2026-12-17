@@ -46,7 +46,7 @@
           return;
         }
 
-        const name = config.title + ' Zoo Animal App' || 'Zoo Animal App';
+        const name = config.title || 'Zoo Animal App';
         const icons = config.icons || {};
         if (!icons.icon192 || !icons.icon512 || !icons.appleTouch) {
           throw new Error('Missing icons in deployments.json');
