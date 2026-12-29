@@ -54,9 +54,11 @@
 </head>
 
 <body>
+
   <iframe id="app" title="Dev Animals"></iframe>
 
   <script>
+    /*
     const appUrl = "https://script.google.com/macros/s/AKfycbw3YKsIkWtje7Z6SksFraGlQKP3WdbNGs4Ie8ztBOz_3VU0DkCDeiwylHPtSHG7qRrarw/exec";
 
     const params = new URLSearchParams(window.location.search);
@@ -67,7 +69,47 @@
     }
 
     document.getElementById("app").src = url.href;
+*/
   </script>
+
+  <script>
+    const appUrl = "https://script.google.com/macros/s/AKfycbw3YKsIkWtje7Z6SksFraGlQKP3WdbNGs4Ie8ztBOz_3VU0DkCDeiwylHPtSHG7qRrarw/exec";
+  
+    const params = new URLSearchParams(window.location.search);
+    const url = new URL(appUrl);
+  
+    if (params.get("mode") === "admin") {
+      url.searchParams.set("mode", "admin");
+    }
+  
+    const iframe = document.getElementById("app");
+  
+    iframe.src = url.href;
+  
+    const diagnostics = document.createElement("div");
+  
+    diagnostics.style.cssText = `
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 99999;
+      background: black;
+      color: white;
+      padding: 8px;
+      font: 12px Arial;
+      opacity: 0.9;
+    `;
+  
+    diagnostics.textContent =
+      "Wrapper width: " + window.innerWidth +
+      " | Screen width: " + screen.width +
+      " | DPR: " + window.devicePixelRatio;
+  
+    document.body.appendChild(diagnostics);
+  
+    iframe.addEventListener("load", () => { diagnostics.textContent += " | App loaded"; });
+</script>
+
 </body>
 
 </html>
