@@ -1,163 +1,148 @@
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
 
-  <title>Zoo Animal Launcher</title>
-
-  <!-- Browser favicon -->
-  <link rel="icon" type="image/png" href="images/ZSL-Lemur.png">
-
-  <!-- Apple home-screen icon -->
-  <link rel="apple-touch-icon" sizes="180x180" href="images/ZSL-Lemur-180.png">
-
-  <!-- Android / PWA icons -->
-  <link rel="icon" type="image/png" sizes="192x192" href="images/ZSL-Lemur-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="images/ZSL-Lemur-512.png">
-
-  <!-- Home-screen application name on iOS -->
-  <meta name="apple-mobile-web-app-title" content="Animal App">
-
-  <!-- Standalone display on Apple devices -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-  <!-- Android / PWA manifest -->
-  <link rel="manifest" href="launch.webmanifest">
-
-  <meta name="theme-color" content="#ffffff">
-</head>
-
-<style>
-  .app-menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    padding: 12px;
-    max-width: 900px;
-    margin: 0 auto;
-    font-family: Arial, sans-serif;
-  }
-
-  .app-tile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 14px 8px;
-    background: #f3f4f6;
-    border: 1px solid #d0d7de;
-    border-radius: 12px;
-    text-decoration: none;
-    color: #222;
-    text-align: center;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .app-tile img {
-    width: 100%;
-    max-width: 130px;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-    margin-bottom: 10px;
-  }
-
-  .app-tile span {
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  .app-tile.admin {
-    background: #ffffff;
-    border: 2px solid #64748b;
-    position: relative;
-  }
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
   
-  .app-tile.admin::after {
-    content: "ADMIN";
-    display: inline-block;
-    margin-top: 9px;
-    padding: 4px 12px;
-    background: #334155;
-    color: white;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
+    <title>Zoo Animal Launcher</title>
+  
+    <!-- Browser favicon -->
+    <link rel="icon" type="image/png" href="images/ZSL-Lemur.png">
+  
+    <!-- Apple home-screen icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/ZSL-Lemur-180.png">
+  
+    <!-- Android / PWA icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="images/ZSL-Lemur-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/ZSL-Lemur-512.png">
+  
+    <!-- Home-screen application name on iOS -->
+    <meta name="apple-mobile-web-app-title" content="Animal App">
+  
+    <!-- Standalone display on Apple devices -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+    <!-- Android / PWA manifest -->
+    <link rel="manifest" href="launch.webmanifest">
+  
+    <meta name="theme-color" content="#ffffff">
 
-  .app-tile:active {
-    background: #e5e7eb;
-    transform: scale(0.97);
-  }
-
-</style>
-
-<div class="app-menu">
-
-  <!-- Whipsnade -->
-  <a class="app-tile" href="index.html?deployment=whipsnade">
-    <img src="images/WZ-Giraffe.png" alt="Whipsnade">
-    <span>Whipsnade</span>
-  </a>
-
-  <a class="app-tile admin" href="index.html?deployment=whipsnade&mode=admin">
-    <img src="images/WZ-Giraffe.png" alt="Whipsnade Admin">
-    <span>Whipsnade Admin</span>
-  </a>
-
-  <!-- London -->
-  <a class="app-tile" href="index.html?deployment=london">
-    <img src="images/LZ-Penguin.png" alt="London">
-    <span>London</span>
-  </a>
-
-  <a class="app-tile admin" href="index.html?deployment=london&mode=admin">
-    <img src="images/LZ-Penguin.png" alt="London Admin">
-    <span>London Admin</span>
-  </a>
-
-  <!-- Development - Animals -->
-  <a class="app-tile" href="index.html?deployment=dev-animals">
-    <img src="images/DZ-Lemur.png" alt="Dev (Animals)">
-    <span>Development - Animals</span>
-  </a>
-
-  <a class="app-tile admin" href="index.html?deployment=dev-animals&mode=admin">
-    <img src="images/DZ-Lemur.png" alt="Dev (Animals) Admin">
-    <span>Development - Animals Admin</span>
-  </a>
-
-  <!-- Development - London -->
-  <a class="app-tile" href="index.html?deployment=dev-london">
-    <img src="images/DZ-Penguin.png" alt="Dev (London)">
-    <span>Development - London Data</span>
-  </a>
-
-  <a class="app-tile admin" href="index.html?deployment=dev-london&mode=admin">
-    <img src="images/DZ-Penguin.png" alt="Dev (London) Admin">
-    <span>Development - London Data Admin</span>
-  </a>
-
-  <!-- Development - Whipsnade -->
-  <a class="app-tile" href="index.html?deployment=dev-whipsnade">
-    <img src="images/DZ-Giraffe.png" alt="Dev (Whipsnade)">
-    <span>Development - Whipsnade Data</span>
-  </a>
-
-  <a class="app-tile admin" href="index.html?deployment=dev-whipsnade&mode=admin">
-    <img src="images/DZ-Giraffe.png" alt="Dev (Whipsnade) Admin">
-    <span>Development - Whipsnade Data Admin</span>
-  </a>
-
-  <!-- Development - Photos -->
-  <a class="app-tile" href="index.html?deployment=dev-photo">
-    <img src="images/DZ-Lemur.png" alt="Dev (Photos)">
-    <span>Development - Photos (photo team only)</span>
-  </a>
-
-  <a class="app-tile admin" href="index.html?deployment=dev-photo&mode=admin">
-    <img src="images/DZ-Lemur.png" alt="Dev (Photos) Admin">
-    <span>Development - Photos Admin (photo team only)</span>
-  </a>
-
-</div>
+    <style>
+      .app-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 12px;
+        max-width: 900px;
+        margin: 0 auto;
+        font-family: Arial, sans-serif;
+      }
+    
+      .app-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 8px;
+        background: #f3f4f6;
+        border: 1px solid #d0d7de;
+        border-radius: 12px;
+        text-decoration: none;
+        color: #222;
+        text-align: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+    
+      .app-tile img {
+        width: 100%;
+        max-width: 130px;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        margin-bottom: 10px;
+      }
+    
+      .app-tile span {
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+    
+      .app-tile.admin {
+        background: #ffffff;
+        border: 2px solid #64748b;
+        position: relative;
+      }
+      
+      .app-tile.admin::after {
+        content: "ADMIN";
+        display: inline-block;
+        margin-top: 9px;
+        padding: 4px 12px;
+        background: #334155;
+        color: white;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+    
+      .app-tile:active {
+        background: #e5e7eb;
+        transform: scale(0.97);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-menu" id="appMenu"></div>
+  
+    <script>
+      async function loadLauncher() {
+        const menu = document.getElementById("appMenu");
+        const response = await fetch("deployments.json");
+    
+        if (!response.ok) {
+          throw new Error("Unable to load deployments.json");
+        }
+    
+        const deployments = await response.json();
+    
+        Object.entries(deployments).forEach(([key, app]) => {
+          if (!app.title || !app.icons?.favicon) {
+            console.warn("Invalid deployment configuration:", key);
+            return;
+          }
+    
+          function createTile(admin) {
+            const link = document.createElement("a");
+            link.className = "app-tile";
+    
+            if (admin) {
+              link.classList.add("admin");
+            }
+    
+            link.href = `apps/${key}.html` + (admin ? "?mode=admin" : "");
+    
+            const img = document.createElement("img");
+            img.src = app.icons.favicon;
+            img.alt = app.title;
+    
+            const label = document.createElement("span");
+            label.textContent = app.title + (admin ? " Admin" : "");
+    
+            link.append(img, label);
+            menu.appendChild(link);
+          }
+    
+          createTile(false);
+          createTile(true);    
+        });
+      }
+    
+      loadLauncher().catch(error => {
+        console.error("Launcher error:", error);
+        document.getElementById("appMenu").textContent = "Unable to load applications.";
+      });
+    </script>
+  </body>
+</html>
